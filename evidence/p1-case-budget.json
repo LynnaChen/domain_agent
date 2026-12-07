@@ -1,0 +1,280 @@
+{
+  "provider": "five-dimension",
+  "case": "budget",
+  "calls": 1,
+  "directive": {
+    "phase": "PARTIAL_STOP",
+    "reasons": [
+      "UNASSESSED_DIMENSIONS",
+      "NO_REGISTERED_EVIDENCE",
+      "BUDGET_RESERVED_FOR_REVIEW"
+    ],
+    "questions": {
+      "Q1": "NOT_RUN",
+      "Q2": "NOT_RUN",
+      "Q3": "NOT_RUN",
+      "Q4": "NOT_RUN",
+      "Q5": "NOT_RUN"
+    },
+    "suggestions": [
+      "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+      "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+      "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+      "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+      "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+    ],
+    "remaining_research_calls": 0,
+    "remaining_searches": 4,
+    "remaining_documents": 20,
+    "remaining_read_characters": 150000,
+    "repairs": {},
+    "gaps": {}
+  },
+  "facts": [],
+  "trace": [
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "search",
+        "gap": "七月交付的型号仍需核实",
+        "hypothesis": "",
+        "target": "冷板",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-1",
+        "query": "冷板",
+        "candidates": [
+          "march"
+        ]
+      },
+      "before": {
+        "phase": "PARTIAL_STOP",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE",
+          "BUDGET_RESERVED_FOR_REVIEW"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 0,
+        "remaining_searches": 5,
+        "remaining_documents": 20,
+        "remaining_read_characters": 150000,
+        "repairs": {},
+        "gaps": {}
+      },
+      "after": {
+        "phase": "PARTIAL_STOP",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE",
+          "BUDGET_RESERVED_FOR_REVIEW"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 0,
+        "remaining_searches": 4,
+        "remaining_documents": 20,
+        "remaining_read_characters": 150000,
+        "repairs": {},
+        "gaps": {}
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "read",
+        "gap": "七月交付的型号仍需核实",
+        "hypothesis": "",
+        "target": "march",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": false,
+      "reason": "BUDGET_RESERVED_FOR_REVIEW",
+      "receipt": {
+        "call_id": "case-2"
+      },
+      "before": {
+        "phase": "PARTIAL_STOP",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE",
+          "BUDGET_RESERVED_FOR_REVIEW"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 0,
+        "remaining_searches": 4,
+        "remaining_documents": 20,
+        "remaining_read_characters": 150000,
+        "repairs": {},
+        "gaps": {}
+      },
+      "after": {
+        "phase": "PARTIAL_STOP",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE",
+          "BUDGET_RESERVED_FOR_REVIEW"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 0,
+        "remaining_searches": 4,
+        "remaining_documents": 20,
+        "remaining_read_characters": 150000,
+        "repairs": {},
+        "gaps": {}
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "stop",
+        "gap": "申请按当前证据收尾",
+        "hypothesis": "",
+        "target": "",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-3",
+        "stop": "PARTIAL_STOP",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE",
+          "BUDGET_RESERVED_FOR_REVIEW"
+        ]
+      },
+      "before": {
+        "phase": "PARTIAL_STOP",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE",
+          "BUDGET_RESERVED_FOR_REVIEW"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 0,
+        "remaining_searches": 4,
+        "remaining_documents": 20,
+        "remaining_read_characters": 150000,
+        "repairs": {},
+        "gaps": {}
+      },
+      "after": {
+        "phase": "PARTIAL_STOP",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE",
+          "BUDGET_RESERVED_FOR_REVIEW"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 0,
+        "remaining_searches": 4,
+        "remaining_documents": 20,
+        "remaining_read_characters": 150000,
+        "repairs": {},
+        "gaps": {}
+      }
+    }
+  ]
+}

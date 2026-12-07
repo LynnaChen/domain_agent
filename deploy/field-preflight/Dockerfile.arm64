@@ -1,0 +1,12 @@
+FROM lynnachen/radar-agent@sha256:419c32152301e8d42d3d8bf063069a5f37c3cee4d8151ec623037bfcafa43af7
+USER root
+WORKDIR /opt/radar
+ENV PYTHONPATH=/opt/radar PYTHONDONTWRITEBYTECODE=1
+COPY --chown=radar:radar compat/ /opt/radar/compat/
+COPY radar5/ /usr/local/lib/python3.12/site-packages/radar5/
+RUN install -d -o radar -g radar /data
+USER radar
+RUN --mount=type=bind,source=tests,target=/opt/radar/tests python -m unittest discover -s tests -v
+LABEL org.opencontainers.image.version="0.2.1-arm64"
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s CMD ["/bin/bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8765; printf 'GET /health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3; IFS= read -r status <&3; [[ $status == HTTP/*' 200 '* ]]"]
+CMD ["python","-m","uvicorn","compat.app:application","--factory","--host","0.0.0.0","--port","8765","--workers","1","--no-access-log"]

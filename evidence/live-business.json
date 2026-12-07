@@ -1,0 +1,163 @@
+{
+  "scope": "Dedicated loopback handoff site, two synthetic news articles, real model and PostgreSQL",
+  "jobs": [
+    {
+      "article": 510301,
+      "job_id": "expert-d61bc1facb0642e5b281a0543822e42b",
+      "decision": "HIGH_PRIORITY",
+      "calls": 12,
+      "tool_counts": {
+        "read_file": 7,
+        "ls": 2,
+        "read_source": 1,
+        "search_sources": 3,
+        "graphrag_search": 7,
+        "search_memory": 1,
+        "read_policy": 13,
+        "external_search": 6,
+        "verify_citation": 1,
+        "check_policy": 15
+      },
+      "skill_paths": [],
+      "models": [],
+      "memory_job_ids": null,
+      "initial_memory_kinds": null,
+      "evaluations": [
+        "satisfied"
+      ],
+      "grading_run_id": "285ef631-3d80-4ccf-b841-d6f34135ce69",
+      "sources": 1,
+      "citations": [
+        "R-baa685d74ed0044fd1fada5429c85204"
+      ],
+      "q2": "发展阶段可确认为工程送样：2026年3月3日公告A冷板已向服务器客户交付工程样品，用于液冷系统热阻和密封验证；但客户验收、商业批量交付及后续时间表均未确认，不能视为量产或部署。",
+      "facts": [
+        "本次仅为送样，客户验收与商业批量交付尚未确认；未公布行业总体或与同行在同一工况下的对照试验。",
+        "A冷板工程样品用于液冷系统热阻和密封验证。",
+        "澜岳热控公告，A冷板已向服务器客户交付工程样品。"
+      ],
+      "receipt": {
+        "job_id": "expert-d61bc1facb0642e5b281a0543822e42b",
+        "apply_status": "APPLIED",
+        "created": false
+      },
+      "saved_report_equals_connector": true
+    },
+    {
+      "article": 510701,
+      "job_id": "expert-e267c323f4ac44bdaeae8614845b9226",
+      "decision": "TRACK",
+      "calls": 10,
+      "tool_counts": {
+        "read_file": 7,
+        "ls": 2,
+        "read_source": 2,
+        "search_sources": 3,
+        "graphrag_search": 3,
+        "search_memory": 1,
+        "external_search": 1,
+        "read_policy": 13,
+        "check_policy": 9,
+        "verify_citation": 3
+      },
+      "skill_paths": [
+        "/skills/radar-research/SKILL.md",
+        "/skills/radar-research/methods/common.md",
+        "/skills/radar-research/methods/novelty.md",
+        "/skills/radar-research/methods/dynamics.md",
+        "/skills/radar-research/methods/rarity.md",
+        "/skills/radar-research/methods/connections.md",
+        "/skills/radar-research/methods/business_relevance.md"
+      ],
+      "models": [
+        "baidu/ernie-5.5-flash-preview:free"
+      ],
+      "memory_job_ids": [
+        "expert-d61bc1facb0642e5b281a0543822e42b"
+      ],
+      "initial_memory_kinds": [
+        "prior_finding",
+        "prior_finding",
+        "prior_finding",
+        "open_question",
+        "open_question",
+        "open_question",
+        "open_question",
+        "open_question",
+        "research_archive"
+      ],
+      "evaluations": [
+        "satisfied"
+      ],
+      "grading_run_id": "dd6346c4-a36a-4cd3-bf25-8ccee54eeb2b",
+      "sources": 2,
+      "citations": [
+        "R-1bc291fea2fd24fbfeda1c35c2114ee8",
+        "R-4e9aff7a9d28b1c0442c7a0f39ee04b0",
+        "R-baa685d74ed0044fd1fada5429c85204"
+      ],
+      "q2": "可确认B冷板已进入商业交付阶段：澜岳热控于2026年7月7日宣布完成面向数据中心服务器的首批液冷产品商业交付，本批唯一产品型号为B冷板。该公告未披露客户验收细节、交付数量、后续批次或量产安排；A冷板在2026年3月3日仍处于工程样品阶段，不能将B冷板的交付状态外推至A冷板。",
+      "facts": [
+        "澜岳热控于2026年3月3日公告，A冷板已向服务器客户交付工程样品，用于液冷系统热阻和密封验证；当时客户验收与商业批量交付尚未确认。",
+        "本批次交付清单未披露A冷板的后续商业交付情况。",
+        "本批次交付清单列明唯一产品型号为B冷板，用于服务器液冷系统。",
+        "澜岳热控于2026年7月7日宣布，公司完成面向数据中心服务器的首批液冷产品商业交付。"
+      ],
+      "receipt": {
+        "job_id": "expert-e267c323f4ac44bdaeae8614845b9226",
+        "apply_status": "APPLIED",
+        "created": false
+      },
+      "saved_report_equals_connector": true
+    }
+  ],
+  "drafts": [
+    {
+      "article": 510301,
+      "job_id": "expert-fe8d0a4d1240405ebca6e4f2992ac5b2",
+      "reason": "OpenAIRateLimitError:HTTP_429",
+      "calls": 2,
+      "facts": 0,
+      "questions": 0,
+      "deliveries": 0
+    }
+  ],
+  "after_replay": {
+    "runs": [
+      [
+        "510301",
+        "expert-fe8d0a4d1240405ebca6e4f2992ac5b2",
+        "failed",
+        "draft",
+        "OpenAIRateLimitError:HTTP_429",
+        "2",
+        null
+      ],
+      [
+        "510301",
+        "expert-d61bc1facb0642e5b281a0543822e42b",
+        "completed",
+        "APPLIED",
+        "REVIEWED",
+        "12",
+        "satisfied"
+      ],
+      [
+        "510701",
+        "expert-e267c323f4ac44bdaeae8614845b9226",
+        "completed",
+        "APPLIED",
+        "REVIEWED",
+        "10",
+        "satisfied"
+      ]
+    ],
+    "consumed_calls": {
+      "510301": 14,
+      "510701": 10
+    },
+    "facts": 7,
+    "open_questions": 11,
+    "relations": 7
+  }
+}

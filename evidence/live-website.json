@@ -1,0 +1,18 @@
+[
+  {
+    "article": 510301,
+    "job_id": "expert-d61bc1facb0642e5b281a0543822e42b",
+    "display": "verified",
+    "stored_display_decision": "keep",
+    "report_equals_http_result": true,
+    "screenshot": "live-site-510301.png"
+  },
+  {
+    "article": 510701,
+    "job_id": "expert-e267c323f4ac44bdaeae8614845b9226",
+    "display": "verified",
+    "stored_display_decision": "keep",
+    "report_equals_http_result": true,
+    "screenshot": "live-site-510701.png"
+  }
+]

@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-01",
+  "images": [
+    "[lynnachen/radar-connector:1.1.0-arm64] linux/arm64 sha256:d6ce8534a06865c0c0b97d479b7d6b75c544f7273add7d043acb13180850bf26",
+    "[lynnachen/radar-agent:0.4.0-arm64] linux/arm64 sha256:8638c56ce1311a34a11ed06ea8079b1435c033ee0a20dfac2fdbc21cc0e4cc00"
+  ],
+  "source_checksum": "Connector app.py and Agent index_sync.py checked against final local images",
+  "arm64_integration": {
+    "status": {
+      "articles": 3,
+      "active_passages": 4,
+      "pending": 0,
+      "retry": 0,
+      "incremental": 2,
+      "backfill": 1,
+      "embedding_calls": 6,
+      "streams": [
+        {
+          "name": "backfill",
+          "after_us": 1796135474678724,
+          "after_id": 0,
+          "upper_us": null,
+          "finished": 1,
+          "last_sync": "2026-12-01T15:31:17.994435+01:00",
+          "error": null
+        },
+        {
+          "name": "incremental",
+          "after_us": 1796135512827131,
+          "after_id": 0,
+          "upper_us": null,
+          "finished": 1,
+          "last_sync": "2026-12-01T15:31:55.4924+01:00",
+          "error": null
+        }
+      ],
+      "model": "Xenova/multilingual-e5-small",
+      "dimension": 384,
+      "pgvector": true,
+      "mode": "all"
+    },
+    "watcher_discovered_new_id": true,
+    "source_db": "postgresql",
+    "external_connector": true,
+    "first": {
+      "source": "kg:content:3@64b72a6d12eb36ba824a8e3e64c6e171665b9606b27076c4ff0c76345d1d131f",
+      "content_id": 3,
+      "title": "Bulletin 3",
+      "url": "https://example.test/3",
+      "version": "64b72a6d12eb36ba824a8e3e64c6e171665b9606b27076c4ff0c76345d1d131f",
+      "offset": 1,
+      "snippet": "Liquid flows through a metal cold plate and carries heat away from the processor.",
+      "body_kind": "stored_text_unverified",
+      "routes": {
+        "vector": 1
+      },
+      "score": 0.01639344262295082
+    },
+    "revised": {
+      "source": "kg:content:3@891dcea21582ed73986df500ed45aa8ec32815e7368678f0f26f51f665e15eda",
+      "content_id": 3,
+      "title": "Bulletin 3",
+      "url": "https://example.test/3",
+      "version": "891dcea21582ed73986df500ed45aa8ec32815e7368678f0f26f51f665e15eda",
+      "offset": 1,
+      "snippet": "An immersion bath now removes heat directly from the processor in the server.",
+      "body_kind": "stored_text_unverified",
+      "routes": {
+        "vector": 1
+      },
+      "score": 0.01639344262295082
+    },
+    "media": {
+      "source": "kg:content:4@35a902e70603a64eff8d4ebfe724b2557535b27ab00f4ead1883bf6f97118afc",
+      "content_id": 4,
+      "title": "Bulletin 4",
+      "url": "https://example.test/4",
+      "version": "35a902e70603a64eff8d4ebfe724b2557535b27ab00f4ead1883bf6f97118afc",
+      "offset": 0,
+      "snippet": "An optical fiber carries high speed signals.",
+      "body_kind": "excerpt",
+      "routes": {
+        "lexical": 1,
+        "vector": 1
+      },
+      "score": 0.03278688524590164
+    },
+    "backend": "postgresql",
+    "browser_checked": false,
+    "cursor_restart": true,
+    "retry_restart": true,
+    "duplicate_cost": 0,
+    "research_jobs": 0
+  },
+  "browser_with_sqlite": {
+    "status": {
+      "articles": 3,
+      "active_passages": 4,
+      "pending": 0,
+      "retry": 0,
+      "incremental": 2,
+      "backfill": 1,
+      "embedding_calls": 8,
+      "streams": [
+        {
+          "name": "incremental",
+          "after_us": 1796134495124991,
+          "after_id": 0,
+          "upper_us": null,
+          "finished": 1,
+          "last_sync": "2026-12-01T15:14:55.163206+01:00",
+          "error": null
+        },
+        {
+          "name": "backfill",
+          "after_us": 1796134491366009,
+          "after_id": 0,
+          "upper_us": null,
+          "finished": 1,
+          "last_sync": "2026-12-01T15:14:51.591963+01:00",
+          "error": null
+        }
+      ],
+      "model": "Xenova/multilingual-e5-small",
+      "dimension": 384,
+      "pgvector": false,
+      "mode": "all"
+    },
+    "first": {
+      "source": "kg:content:3@64b72a6d12eb36ba824a8e3e64c6e171665b9606b27076c4ff0c76345d1d131f",
+      "content_id": 3,
+      "title": "Bulletin 3",
+      "url": "https://example.test/3",
+      "version": "64b72a6d12eb36ba824a8e3e64c6e171665b9606b27076c4ff0c76345d1d131f",
+      "offset": 1,
+      "snippet": "Liquid flows through a metal cold plate and carries heat away from the processor.",
+      "body_kind": "stored_text_unverified",
+      "routes": {
+        "vector": 1
+      },
+      "score": 0.01639344262295082
+    },
+    "revised": {
+      "source": "kg:content:3@891dcea21582ed73986df500ed45aa8ec32815e7368678f0f26f51f665e15eda",
+      "content_id": 3,
+      "title": "Bulletin 3",
+      "url": "https://example.test/3",
+      "version": "891dcea21582ed73986df500ed45aa8ec32815e7368678f0f26f51f665e15eda",
+      "offset": 1,
+      "snippet": "An immersion bath now removes heat directly from the processor in the server.",
+      "body_kind": "stored_text_unverified",
+      "routes": {
+        "vector": 1
+      },
+      "score": 0.01639344262295082
+    },
+    "media": {
+      "source": "kg:content:4@35a902e70603a64eff8d4ebfe724b2557535b27ab00f4ead1883bf6f97118afc",
+      "content_id": 4,
+      "title": "Bulletin 4",
+      "url": "https://example.test/4",
+      "version": "35a902e70603a64eff8d4ebfe724b2557535b27ab00f4ead1883bf6f97118afc",
+      "offset": 0,
+      "snippet": "An optical fiber carries high speed signals.",
+      "body_kind": "excerpt",
+      "routes": {
+        "lexical": 1,
+        "vector": 1
+      },
+      "score": 0.03278688524590164
+    },
+    "backend": "sqlite",
+    "browser_checked": true,
+    "cursor_restart": true,
+    "retry_restart": true,
+    "duplicate_cost": 0,
+    "research_jobs": 0
+  },
+  "ordinary_postgres_fallback": {
+    "status": {
+      "articles": 3,
+      "active_passages": 4,
+      "pending": 0,
+      "retry": 0,
+      "incremental": 2,
+      "backfill": 1,
+      "embedding_calls": 9,
+      "streams": [
+        {
+          "name": "backfill",
+          "after_us": 1796134817636393,
+          "after_id": 0,
+          "upper_us": null,
+          "finished": 1,
+          "last_sync": "2026-12-01T15:20:18.480315+01:00",
+          "error": null
+        },
+        {
+          "name": "incremental",
+          "after_us": 1796134824377159,
+          "after_id": 0,
+          "upper_us": null,
+          "finished": 1,
+          "last_sync": "2026-12-01T15:20:24.467144+01:00",
+          "error": null
+        }
+      ],
+      "model": "Xenova/multilingual-e5-small",
+      "dimension": 384,
+      "pgvector": false,
+      "mode": "all"
+    },
+    "watcher_discovered_new_id": true,
+    "source_db": "postgresql",
+    "external_connector": false,
+    "first": {
+      "source": "kg:content:3@64b72a6d12eb36ba824a8e3e64c6e171665b9606b27076c4ff0c76345d1d131f",
+      "content_id": 3,
+      "title": "Bulletin 3",
+      "url": "https://example.test/3",
+      "version": "64b72a6d12eb36ba824a8e3e64c6e171665b9606b27076c4ff0c76345d1d131f",
+      "offset": 1,
+      "snippet": "Liquid flows through a metal cold plate and carries heat away from the processor.",
+      "body_kind": "stored_text_unverified",
+      "routes": {
+        "vector": 1
+      },
+      "score": 0.01639344262295082
+    },
+    "revised": {
+      "source": "kg:content:3@891dcea21582ed73986df500ed45aa8ec32815e7368678f0f26f51f665e15eda",
+      "content_id": 3,
+      "title": "Bulletin 3",
+      "url": "https://example.test/3",
+      "version": "891dcea21582ed73986df500ed45aa8ec32815e7368678f0f26f51f665e15eda",
+      "offset": 1,
+      "snippet": "An immersion bath now removes heat directly from the processor in the server.",
+      "body_kind": "stored_text_unverified",
+      "routes": {
+        "vector": 1
+      },
+      "score": 0.01639344262295082
+    },
+    "media": {
+      "source": "kg:content:4@35a902e70603a64eff8d4ebfe724b2557535b27ab00f4ead1883bf6f97118afc",
+      "content_id": 4,
+      "title": "Bulletin 4",
+      "url": "https://example.test/4",
+      "version": "35a902e70603a64eff8d4ebfe724b2557535b27ab00f4ead1883bf6f97118afc",
+      "offset": 0,
+      "snippet": "An optical fiber carries high speed signals.",
+      "body_kind": "excerpt",
+      "routes": {
+        "lexical": 1,
+        "vector": 1
+      },
+      "score": 0.03278688524590164
+    },
+    "backend": "postgresql",
+    "browser_checked": false,
+    "cursor_restart": true,
+    "retry_restart": true,
+    "duplicate_cost": 0,
+    "research_jobs": 0
+  },
+  "regressions": {
+    "connector": 12,
+    "agent": 70,
+    "agent_junit": "corpus-regression.xml",
+    "graph_and_search_routes": 3,
+    "connector_junit": "corpus-connector.xml"
+  },
+  "conditions": [
+    "Local synthetic articles, real HTTP Connector, isolated website and Agent databases.",
+    "Real CPU model with externally mounted weights. No paid model calls.",
+    "Two incremental and one backfilled article before verifying automatic discovery of a further new ID.",
+    "UI tested with headless Edge. Image integration tested under Docker Desktop x86 ARM64 emulation, using a native HTTP /health probe to avoid ARM Python probe overhead.",
+    "No registry push, target Mac operation or production backfill."
+  ],
+  "recovery_notes": [
+    "Docker Desktop startup failed on stale Windows sockets. Only verified runtime-socket directories were renamed and retained beside the originals (run-before-radar-20261201-151006, docker-secrets-engine-before-radar-20261201-151052, run-stale-20261201-151231).",
+    "Fixed PostgreSQL conflict detection using INSERT ... RETURNING. Retagged and checksum-verified the final sources after overlapping intermediate builds.",
+    "Search rechecks current access; stored index counts can include a formerly eligible article until reconciled."
+  ]
+}

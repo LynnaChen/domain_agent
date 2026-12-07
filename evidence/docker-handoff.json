@@ -1,0 +1,11 @@
+{
+  "image_build": "blocked before Dockerfile execution",
+  "artifact": "dist/radar-demo5-docker-0.2.0.zip",
+  "compose_config": "passed",
+  "production_write": "none",
+  "sha256": "2FF9C7E887DA19BED4F90937433532C96CC864A9D1862F51A22B0EEBF469B3A5",
+  "engine_error": "Docker Desktop Inference manager failed to bind local dockerInference socket",
+  "wheel_digest": "matched tested business release",
+  "container_article_test": "not run",
+  "zip_integrity": "passed"
+}

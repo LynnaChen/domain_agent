@@ -1,0 +1,17 @@
+**
+!src/
+!src/radar5/
+!src/radar5/**
+!deploy/
+!deploy/field-preflight/
+!deploy/field-preflight/compat/
+!deploy/field-preflight/compat/connector.py
+!deploy/graph-site/
+!deploy/graph-site/compat/
+!deploy/graph-site/compat/app.py
+!deploy/graph-site/compat/review.py
+!deploy/graph-site/compat/store.py
+!deploy/graph-site/compat/static/
+!deploy/graph-site/compat/static/**
+**/__pycache__/
+**/*.py[cod]

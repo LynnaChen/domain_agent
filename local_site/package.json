@@ -1,0 +1,17 @@
+{
+  "name": "radar5-handoff-view",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "build": "esbuild index.tsx --bundle --jsx=automatic --outfile=dist/app.js --minify"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "antd": "^5.29.0",
+    "axios": "^1.12.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

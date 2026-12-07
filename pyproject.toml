@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radar-demo5"
+version = "0.5.1"
+requires-python = ">=3.12,<3.13"
+dependencies = ["deepagents==0.7.41", "pydantic>=2,<3", "httpx>=0.28,<1", "sqlalchemy>=2,<3", "psycopg[binary]>=3.2,<4", "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "langchain-openai>=1,<2", "beautifulsoup4>=4,<5", "pypdf>=5,<8"]
+
+[project.optional-dependencies]
+embedding = ["onnxruntime==1.23.2", "numpy==1.26.4", "tokenizers==0.21.4"]
+test = ["pytest>=9,<10"]
+handoff = ["python-dotenv>=1,<2", "playwright>=1.50,<2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+radar5 = ["skills/radar-research/*.md", "skills/radar-research/methods/*.md"]
+"radar5.domain" = ["radar_spec.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

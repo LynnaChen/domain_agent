@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识图谱</title><link rel="stylesheet" href="/review/static/vis-network.min.css"><link rel="stylesheet" href="/review/static/style.css"></head>
+<body><header><div><h1>知识图谱</h1></div></header>
+<main>
+<nav aria-label="页面视图"><button id="graph-tab" aria-pressed="true">知识图谱</button> <button id="search-tab" aria-pressed="false">文章搜索与索引</button></nav>
+<section id="search-panel" hidden><h2>文章搜索与索引</h2><p id="index-status" role="status"></p><button id="index-refresh">刷新状态</button>
+<form id="search-form"><label>搜索新闻原文 <input id="index-query" required maxlength="500" placeholder="输入技术问题或关键词"></label> <button>搜索</button></form>
+<div id="index-results" aria-live="polite"></div></section>
+<p id="message" role="status"></p><div id="workspace">
+<div class="toolbar"><label>批次<select id="batch"></select></label><label>公司<select id="company"></select></label><label>文章<select id="article"></select></label><label>状态<select id="status"><option value="">全部</option><option value="pending">待审阅</option><option value="approved">已批准</option><option value="excluded">已排除</option><option value="stale">版本失效</option><option value="revoked">已撤销</option></select></label><button id="refresh" title="刷新列表">刷新</button><button id="fit" title="适配关系图">适配图</button></div>
+<div id="counts" class="counts"></div><div class="graph-layout"><section id="graph" aria-label="公司产品技术关系图"></section><aside id="detail"><h2>关系证据</h2><p>尚未选中关系</p></aside></div>
+<section><div class="actions"><h2>关系清单</h2><button id="approve" disabled>批准所选</button><button id="exclude" disabled>排除所选</button><button id="revoke" class="danger">撤销本批导入</button><span id="selected"></span></div>
+<div class="table-wrap"><table><thead><tr><th>选择</th><th>关系</th><th>文章 / 日期</th><th>原文摘录</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details><summary>文章处理记录</summary><div id="article-results"></div></details>
+</div></main><script src="/review/static/vis-network.min.js"></script><script src="/review/static/app.js"></script></body></html>

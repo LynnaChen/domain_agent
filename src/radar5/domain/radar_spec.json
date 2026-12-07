@@ -1,0 +1,76 @@
+{
+  "version": "radar-domain-v2",
+  "derived_from": "question-evidence-v2",
+  "article_types": {
+    "project": [
+      "宣布",
+      "签约",
+      "建设",
+      "验收",
+      "分期上线"
+    ],
+    "product": [
+      "发布",
+      "演示",
+      "送样",
+      "量产",
+      "部署"
+    ],
+    "paper": [
+      "方法提出",
+      "实验验证",
+      "后续复现或进展"
+    ],
+    "other": [
+      "根据原文选择适用事件"
+    ]
+  },
+  "stage_examples_are_optional": true,
+  "dimensions": {
+    "novelty": {
+      "question_id": "Q1",
+      "general_question": "当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？",
+      "required_evidence": [
+        "同一指标、单位、条件和技术阶段的历史原文",
+        "公司或行业比较对象及来源日期"
+      ],
+      "boundary": "当前文章及转载不能作为自身先例；找不到不等于从未发生。缺历史比较时只报告本次披露及缺口，不写“似乎新颖”；比较结论限于已读且条件可比的来源。"
+    },
+    "dynamics": {
+      "question_id": "Q2",
+      "general_question": "当前对象有哪些已发生或计划中的发展节点，分别处于什么时间与阶段？",
+      "required_evidence": [
+        "适用于对象的主体、阶段、日期和原文",
+        "区分事件日期、报道日期和计划日期"
+      ],
+      "boundary": "先整理原文已有节点，区分未来计划与已发生事实；不对项目套用送样量产；阶段仅为示例；没有完整总体不生成行业增长率。"
+    },
+    "rarity": {
+      "question_id": "Q3",
+      "general_question": "哪些其他对象具备相近关键特征，参考总体是否足以计算比例？",
+      "required_evidence": [
+        "不同主体的可比较实现原文",
+        "有明确范围、覆盖说明和事件ID的参考总体"
+      ],
+      "boundary": "不限定当前公司或精确投资额，不擅自收窄地域总体；公共比较对象与总体缺口可并存；少量网页不能形成完整总体。"
+    },
+    "connections": {
+      "question_id": "Q4",
+      "general_question": "当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？",
+      "required_evidence": [
+        "包含关系两端和关系动作的原文",
+        "关系的条件和阶段"
+      ],
+      "boundary": "共同出现不等于关系；不同公司和相关技术不能当作等价词。"
+    },
+    "business_relevance": {
+      "question_id": "Q5",
+      "general_question": "文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？",
+      "required_evidence": [
+        "当前文章原文引用",
+        "政策条款ID和原文"
+      ],
+      "boundary": "可只用原文和政策；关联不等于通过阈值；网页不能替代缺失内部政策；最终标签必须另引用decision_policy。"
+    }
+  }
+}

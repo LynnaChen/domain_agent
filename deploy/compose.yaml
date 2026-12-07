@@ -1,0 +1,59 @@
+name: radar-demo5
+services:
+  radar5:
+    image: ${RADAR_IMAGE:-radar-demo5:0.2.0}
+    build: .
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 120s
+    depends_on:
+      memory:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${RADAR_HOST_PORT:-18768}:8765"
+    networks: [data, connector]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - worker:/data
+      - ./policies:/opt/radar/policies:ro
+    environment:
+      AGENT_POLICY_DIR: /opt/radar/policies
+      AGENT_DATA_DIR: /data
+      EXPERT_SHARED_TOKEN: ${EXPERT_SHARED_TOKEN:?Set website-to-agent token}
+      CONNECTOR_URL: ${CONNECTOR_URL:-http://connector:8080/v1}
+      CONNECTOR_TOKEN: ${CONNECTOR_TOKEN:?Set existing Connector token}
+      RADAR_MEMORY_DATABASE_URL: postgresql+psycopg://radar:${RADAR_MEMORY_PASSWORD:?Set alphanumeric memory password}@memory:5432/radar5_memory
+      RADAR_LLM_BASE_URL: ${RADAR_LLM_BASE_URL:?Set model base URL}
+      RADAR_LLM_API_KEY: ${RADAR_LLM_API_KEY:?Set model key}
+      RADAR_LLM_MODEL: ${RADAR_LLM_MODEL:?Set tool-capable model ID}
+      TAVILY_API_KEY: ${TAVILY_API_KEY:-}
+      RADAR_MAX_MODEL_CALLS: ${RADAR_MAX_MODEL_CALLS:-20}
+      RADAR_ARTICLE_LIFETIME_CALLS: ${RADAR_ARTICLE_LIFETIME_CALLS:-20}
+      AGENT_DELIVERY_ENABLED: "${AGENT_DELIVERY_ENABLED:-false}"
+      LANGSMITH_TRACING: "false"
+      LANGCHAIN_TRACING_V2: "false"
+  memory:
+    image: postgres:16
+    restart: unless-stopped
+    networks: [data]
+    environment:
+      POSTGRES_DB: radar5_memory
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: ${RADAR_MEMORY_PASSWORD:?Set alphanumeric memory password}
+    volumes:
+      - memory:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar -d radar5_memory"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+networks:
+  data:
+    internal: true
+  connector:
+    external: true
+    name: ${CONNECTOR_NETWORK:-radar-pilot_radar}
+volumes:
+  memory:
+  worker:

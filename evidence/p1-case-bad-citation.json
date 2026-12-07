@@ -1,0 +1,1287 @@
+{
+  "provider": "five-dimension",
+  "case": "bad-citation",
+  "calls": 10,
+  "directive": {
+    "phase": "CONTINUE",
+    "reasons": [
+      "REPAIR_REQUIRED"
+    ],
+    "questions": {
+      "Q1": "INSUFFICIENT",
+      "Q2": "PARTIAL",
+      "Q3": "INSUFFICIENT",
+      "Q4": "INSUFFICIENT",
+      "Q5": "INSUFFICIENT"
+    },
+    "suggestions": [
+      "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+      "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+      "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+      "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+      "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文",
+      "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用"
+    ],
+    "remaining_research_calls": 5,
+    "remaining_searches": 5,
+    "remaining_documents": 18,
+    "remaining_read_characters": 149963,
+    "repairs": {
+      "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+    },
+    "gaps": {
+      "Q2": [
+        "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+      ],
+      "Q1": [
+        "同一指标、单位、条件和技术阶段的历史原文"
+      ],
+      "Q3": [
+        "不同主体的可比较实现原文"
+      ],
+      "Q4": [
+        "包含关系两端和关系动作的原文"
+      ],
+      "Q5": [
+        "当前文章原文引用"
+      ]
+    }
+  },
+  "facts": [
+    {
+      "owner": "甲公司",
+      "event_scope": "甲公司三月送样",
+      "scoped_exclusions": {},
+      "check": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "status": "PARTIAL",
+        "answer": "三月公告：甲公司的 A 冷板已送样。",
+        "evidence_ids": [
+          "E-cff303c671f642103f0dd4ff4c1eb7d5ddb0ff68842bccf35f2d9d55f085ea8e"
+        ],
+        "gap_kinds": [
+          "PUBLIC_EVIDENCE"
+        ],
+        "missing_information": [
+          "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+        ],
+        "open_conflict_ids": [],
+        "traceability_checked": true,
+        "submission_issues": []
+      },
+      "subject": "A",
+      "predicate": "sampling"
+    },
+    {
+      "owner": "甲公司",
+      "event_scope": "甲公司七月交付批次",
+      "scoped_exclusions": {},
+      "check": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "status": "PARTIAL",
+        "answer": "七月新闻：甲公司的液冷产品已批量交付。",
+        "evidence_ids": [
+          "E-b70ef5b039c25c1fbb35d257434486c7ddba5396d256e6127f6138246cdf8837"
+        ],
+        "gap_kinds": [
+          "PUBLIC_EVIDENCE"
+        ],
+        "missing_information": [
+          "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+        ],
+        "open_conflict_ids": [],
+        "traceability_checked": true,
+        "submission_issues": []
+      },
+      "subject": "甲公司",
+      "predicate": "delivery"
+    }
+  ],
+  "trace": [
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "read",
+        "gap": "七月交付的型号仍需核实",
+        "hypothesis": "",
+        "target": "march",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-1",
+        "document": "march",
+        "spans": [
+          {
+            "paragraph_id": "P001",
+            "text": "三月公告：甲公司的 A 冷板已送样。",
+            "start": 0,
+            "end": 18,
+            "citation_id": "R-57d8c87a5c73688df74b"
+          }
+        ]
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 14,
+        "remaining_searches": 5,
+        "remaining_documents": 20,
+        "remaining_read_characters": 150000,
+        "repairs": {},
+        "gaps": {}
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 14,
+        "remaining_searches": 5,
+        "remaining_documents": 19,
+        "remaining_read_characters": 149982,
+        "repairs": {},
+        "gaps": {}
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "submit",
+        "gap": "七月交付的型号仍需核实",
+        "hypothesis": "核查 A 的 sampling 事件",
+        "target": "",
+        "subject": "A",
+        "predicate": "sampling",
+        "owner": "",
+        "event_scope": "",
+        "citations": [
+          "R-57d8c87a5c73688df74b"
+        ]
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-2",
+        "finding": {
+          "owner": "甲公司",
+          "event_scope": "甲公司三月送样",
+          "scoped_exclusions": {},
+          "check": {
+            "question": {
+              "question_id": "Q2",
+              "revision": 1
+            },
+            "status": "PARTIAL",
+            "answer": "三月公告：甲公司的 A 冷板已送样。",
+            "evidence_ids": [
+              "E-cff303c671f642103f0dd4ff4c1eb7d5ddb0ff68842bccf35f2d9d55f085ea8e"
+            ],
+            "gap_kinds": [
+              "PUBLIC_EVIDENCE"
+            ],
+            "missing_information": [
+              "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+            ],
+            "open_conflict_ids": [],
+            "traceability_checked": true,
+            "submission_issues": []
+          },
+          "subject": "A",
+          "predicate": "sampling"
+        },
+        "submission": {
+          "status": "SUCCESS",
+          "checks": [
+            {
+              "question": {
+                "question_id": "Q2",
+                "revision": 1
+              }
+            }
+          ]
+        }
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "NO_REGISTERED_EVIDENCE"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "NOT_RUN",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：适用于对象的主体、阶段、日期和原文、区分事件日期、报道日期和计划日期",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 13,
+        "remaining_searches": 5,
+        "remaining_documents": 19,
+        "remaining_read_characters": 149982,
+        "repairs": {},
+        "gaps": {}
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 13,
+        "remaining_searches": 5,
+        "remaining_documents": 19,
+        "remaining_read_characters": 149982,
+        "repairs": {},
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "read",
+        "gap": "七月交付的型号仍需核实",
+        "hypothesis": "",
+        "target": "july",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-3",
+        "document": "july",
+        "spans": [
+          {
+            "paragraph_id": "P001",
+            "text": "七月新闻：甲公司的液冷产品已批量交付。",
+            "start": 0,
+            "end": 19,
+            "citation_id": "R-d96edb0f3328e3c94e12"
+          }
+        ]
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 12,
+        "remaining_searches": 5,
+        "remaining_documents": 19,
+        "remaining_read_characters": 149982,
+        "repairs": {},
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 12,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {},
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "submit",
+        "gap": "七月交付的型号仍需核实",
+        "hypothesis": "核查 甲公司 的 delivery 事件",
+        "target": "",
+        "subject": "甲公司",
+        "predicate": "delivery",
+        "owner": "",
+        "event_scope": "",
+        "citations": [
+          "R-d96edb0f3328e3c94e12"
+        ]
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-4",
+        "finding": {
+          "owner": "甲公司",
+          "event_scope": "甲公司七月交付批次",
+          "scoped_exclusions": {},
+          "check": {
+            "question": {
+              "question_id": "Q2",
+              "revision": 1
+            },
+            "status": "PARTIAL",
+            "answer": "七月新闻：甲公司的液冷产品已批量交付。",
+            "evidence_ids": [
+              "E-b70ef5b039c25c1fbb35d257434486c7ddba5396d256e6127f6138246cdf8837"
+            ],
+            "gap_kinds": [
+              "PUBLIC_EVIDENCE"
+            ],
+            "missing_information": [
+              "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+            ],
+            "open_conflict_ids": [],
+            "traceability_checked": true,
+            "submission_issues": []
+          },
+          "subject": "甲公司",
+          "predicate": "delivery"
+        },
+        "submission": {
+          "status": "SUCCESS",
+          "checks": [
+            {
+              "question": {
+                "question_id": "Q2",
+                "revision": 1
+              }
+            }
+          ]
+        }
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 11,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {},
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 11,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {},
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "submit",
+        "gap": "七月交付的型号仍需核实",
+        "hypothesis": "核查 A 的 delivery 事件",
+        "target": "",
+        "subject": "A",
+        "predicate": "delivery",
+        "owner": "",
+        "event_scope": "",
+        "citations": [
+          "R-invented"
+        ]
+      },
+      "allowed": false,
+      "reason": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+      "receipt": {
+        "call_id": "case-5",
+        "submission": {
+          "status": "PARTIAL",
+          "rejected": [
+            {
+              "question_id": "Q2",
+              "reason": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+            }
+          ]
+        }
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 10,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {},
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 10,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q1",
+          "revision": 1
+        },
+        "action": "defer",
+        "gap": "同一指标、单位、条件和技术阶段的历史原文",
+        "hypothesis": "",
+        "target": "",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-6",
+        "finding": {
+          "owner": "",
+          "event_scope": "",
+          "scoped_exclusions": {},
+          "check": {
+            "question": {
+              "question_id": "Q1",
+              "revision": 1
+            },
+            "status": "INSUFFICIENT",
+            "answer": "",
+            "evidence_ids": [],
+            "gap_kinds": [
+              "PUBLIC_EVIDENCE"
+            ],
+            "missing_information": [
+              "同一指标、单位、条件和技术阶段的历史原文"
+            ],
+            "open_conflict_ids": [],
+            "traceability_checked": false,
+            "submission_issues": []
+          },
+          "subject": "",
+          "predicate": ""
+        },
+        "submission": {
+          "status": "SUCCESS",
+          "checks": [
+            {
+              "question": {
+                "question_id": "Q1",
+                "revision": 1
+              }
+            }
+          ]
+        }
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "NOT_RUN",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文、公司或行业比较对象及来源日期",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 9,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 9,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q3",
+          "revision": 1
+        },
+        "action": "defer",
+        "gap": "不同主体的可比较实现原文",
+        "hypothesis": "",
+        "target": "",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-7",
+        "finding": {
+          "owner": "",
+          "event_scope": "",
+          "scoped_exclusions": {},
+          "check": {
+            "question": {
+              "question_id": "Q3",
+              "revision": 1
+            },
+            "status": "INSUFFICIENT",
+            "answer": "",
+            "evidence_ids": [],
+            "gap_kinds": [
+              "REFERENCE_CORPUS"
+            ],
+            "missing_information": [
+              "不同主体的可比较实现原文"
+            ],
+            "open_conflict_ids": [],
+            "traceability_checked": false,
+            "submission_issues": []
+          },
+          "subject": "",
+          "predicate": ""
+        },
+        "submission": {
+          "status": "SUCCESS",
+          "checks": [
+            {
+              "question": {
+                "question_id": "Q3",
+                "revision": 1
+              }
+            }
+          ]
+        }
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "NOT_RUN",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文、有明确范围、覆盖说明和事件ID的参考总体",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 8,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "INSUFFICIENT",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 8,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ],
+          "Q3": [
+            "不同主体的可比较实现原文"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q4",
+          "revision": 1
+        },
+        "action": "defer",
+        "gap": "包含关系两端和关系动作的原文",
+        "hypothesis": "",
+        "target": "",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-8",
+        "finding": {
+          "owner": "",
+          "event_scope": "",
+          "scoped_exclusions": {},
+          "check": {
+            "question": {
+              "question_id": "Q4",
+              "revision": 1
+            },
+            "status": "INSUFFICIENT",
+            "answer": "",
+            "evidence_ids": [],
+            "gap_kinds": [
+              "PUBLIC_EVIDENCE"
+            ],
+            "missing_information": [
+              "包含关系两端和关系动作的原文"
+            ],
+            "open_conflict_ids": [],
+            "traceability_checked": false,
+            "submission_issues": []
+          },
+          "subject": "",
+          "predicate": ""
+        },
+        "submission": {
+          "status": "SUCCESS",
+          "checks": [
+            {
+              "question": {
+                "question_id": "Q4",
+                "revision": 1
+              }
+            }
+          ]
+        }
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "INSUFFICIENT",
+          "Q4": "NOT_RUN",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文、关系的条件和阶段",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 7,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ],
+          "Q3": [
+            "不同主体的可比较实现原文"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "INSUFFICIENT",
+          "Q4": "INSUFFICIENT",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 7,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ],
+          "Q3": [
+            "不同主体的可比较实现原文"
+          ],
+          "Q4": [
+            "包含关系两端和关系动作的原文"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q5",
+          "revision": 1
+        },
+        "action": "defer",
+        "gap": "当前文章原文引用",
+        "hypothesis": "",
+        "target": "",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": true,
+      "reason": "ACCEPTED",
+      "receipt": {
+        "call_id": "case-9",
+        "finding": {
+          "owner": "",
+          "event_scope": "",
+          "scoped_exclusions": {},
+          "check": {
+            "question": {
+              "question_id": "Q5",
+              "revision": 1
+            },
+            "status": "INSUFFICIENT",
+            "answer": "",
+            "evidence_ids": [],
+            "gap_kinds": [
+              "INTERNAL_POLICY"
+            ],
+            "missing_information": [
+              "当前文章原文引用"
+            ],
+            "open_conflict_ids": [],
+            "traceability_checked": false,
+            "submission_issues": []
+          },
+          "subject": "",
+          "predicate": ""
+        },
+        "submission": {
+          "status": "SUCCESS",
+          "checks": [
+            {
+              "question": {
+                "question_id": "Q5",
+                "revision": 1
+              }
+            }
+          ]
+        }
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "UNASSESSED_DIMENSIONS",
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "INSUFFICIENT",
+          "Q4": "INSUFFICIENT",
+          "Q5": "NOT_RUN"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用、政策条款ID和原文"
+        ],
+        "remaining_research_calls": 6,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ],
+          "Q3": [
+            "不同主体的可比较实现原文"
+          ],
+          "Q4": [
+            "包含关系两端和关系动作的原文"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "INSUFFICIENT",
+          "Q4": "INSUFFICIENT",
+          "Q5": "INSUFFICIENT"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用"
+        ],
+        "remaining_research_calls": 6,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ],
+          "Q3": [
+            "不同主体的可比较实现原文"
+          ],
+          "Q4": [
+            "包含关系两端和关系动作的原文"
+          ],
+          "Q5": [
+            "当前文章原文引用"
+          ]
+        }
+      }
+    },
+    {
+      "move": {
+        "question": {
+          "question_id": "Q2",
+          "revision": 1
+        },
+        "action": "stop",
+        "gap": "申请按当前证据收尾",
+        "hypothesis": "",
+        "target": "",
+        "subject": "",
+        "predicate": "",
+        "owner": "",
+        "event_scope": "",
+        "citations": []
+      },
+      "allowed": false,
+      "reason": "REPAIR_REQUIRED",
+      "receipt": {
+        "call_id": "case-10"
+      },
+      "before": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "INSUFFICIENT",
+          "Q4": "INSUFFICIENT",
+          "Q5": "INSUFFICIENT"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用"
+        ],
+        "remaining_research_calls": 5,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ],
+          "Q3": [
+            "不同主体的可比较实现原文"
+          ],
+          "Q4": [
+            "包含关系两端和关系动作的原文"
+          ],
+          "Q5": [
+            "当前文章原文引用"
+          ]
+        }
+      },
+      "after": {
+        "phase": "CONTINUE",
+        "reasons": [
+          "REPAIR_REQUIRED"
+        ],
+        "questions": {
+          "Q1": "INSUFFICIENT",
+          "Q2": "PARTIAL",
+          "Q3": "INSUFFICIENT",
+          "Q4": "INSUFFICIENT",
+          "Q5": "INSUFFICIENT"
+        },
+        "suggestions": [
+          "Repair Q2: BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text",
+          "Q1 当前文章的关键能力或实现方式，在此前哪些可比较对象中已有明确记录？ 可核查：同一指标、单位、条件和技术阶段的历史原文",
+          "Q2 七月交付是否点名 A 冷板？ 可核查：仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据",
+          "Q3 哪些其他对象具备相近关键特征，参考总体是否足以计算比例？ 可核查：不同主体的可比较实现原文",
+          "Q4 当前方案与具体组件、技术或主体存在什么采用、供应、开发、集成或合作关系？ 可核查：包含关系两端和关系动作的原文",
+          "Q5 文章哪些事实与本次业务政策条款相关，哪些条件仍未证实？ 可核查：当前文章原文引用"
+        ],
+        "remaining_research_calls": 5,
+        "remaining_searches": 5,
+        "remaining_documents": 18,
+        "remaining_read_characters": 149963,
+        "repairs": {
+          "Q2": "BAD_CITATION: Unknown citation: use a citation_id from supplied or read source text"
+        },
+        "gaps": {
+          "Q2": [
+            "仍缺 甲公司 / 甲公司七月交付批次 / A / delivery 的直接证据"
+          ],
+          "Q1": [
+            "同一指标、单位、条件和技术阶段的历史原文"
+          ],
+          "Q3": [
+            "不同主体的可比较实现原文"
+          ],
+          "Q4": [
+            "包含关系两端和关系动作的原文"
+          ],
+          "Q5": [
+            "当前文章原文引用"
+          ]
+        }
+      }
+    }
+  ]
+}

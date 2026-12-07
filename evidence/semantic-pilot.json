@@ -1,0 +1,135 @@
+{
+  "image": "lynnachen/radar-agent:0.3.0-arm64",
+  "manifest": "sha256:40baeb872e8497db9acd747728d3ed673631ae545fa0e501a15481150c600174",
+  "platform": "linux/arm64 under local Docker Desktop",
+  "experiment": "One synthetic article and two text versions via a loopback Connector; no boss website or paid API",
+  "semantic_query": "服务器里发热的芯片可以怎样降温",
+  "arm_offline_fresh_index": {
+    "versions": [
+      {
+        "version": "57ce653a486793b7665bbde331d0263eb4ae3044b7c36bcf427c7740ee9fb3ad",
+        "source": "kg:content:1@57ce653a486793b7665bbde331d0263eb4ae3044b7c36bcf427c7740ee9fb3ad",
+        "offset": 1,
+        "routes": {
+          "vector": 1
+        },
+        "mixed_routes": {
+          "lexical": 1,
+          "vector": 1
+        },
+        "citation": "R-95a3f9585a72273527da2e4f78027697",
+        "quote": "Liquid flows through a metal cold plate and carries heat away from the processor."
+      },
+      {
+        "version": "13a2de9947a8cbcfdccde7a0b8f6288309b5655e63381d8454c9b4e91b350d3b",
+        "source": "kg:content:1@13a2de9947a8cbcfdccde7a0b8f6288309b5655e63381d8454c9b4e91b350d3b",
+        "offset": 1,
+        "routes": {
+          "vector": 1
+        },
+        "mixed_routes": {
+          "lexical": 1,
+          "vector": 1
+        },
+        "citation": "R-50e0bd4d297d0fd9e399b527f84b9798",
+        "quote": "An immersion bath now removes heat directly from the processor in the server."
+      }
+    ],
+    "archived_old_version": true,
+    "research_jobs": 0,
+    "database": "sqlite",
+    "pgvector": false,
+    "model": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "dimension": 384,
+    "articles_indexed": 1,
+    "backfilled": 0,
+    "passages": 6,
+    "active_passages_before_revocation": 3,
+    "cutoff_and_revocation_checked": true,
+    "restored_media_version_checked": true,
+    "interrupted_publish_recovered": true,
+    "unchanged_reindex_cost": 0,
+    "uncached_cpu_probe_dimensions": 384,
+    "cumulative_embedding_usage_in_data_volume": {
+      "calls": 4,
+      "items": 6,
+      "characters": 283
+    }
+  },
+  "postgres16_with_real_vector_cache": {
+    "versions": [
+      {
+        "version": "57ce653a486793b7665bbde331d0263eb4ae3044b7c36bcf427c7740ee9fb3ad",
+        "source": "kg:content:1@57ce653a486793b7665bbde331d0263eb4ae3044b7c36bcf427c7740ee9fb3ad",
+        "offset": 1,
+        "routes": {
+          "vector": 1
+        },
+        "mixed_routes": {
+          "lexical": 1,
+          "vector": 1
+        },
+        "citation": "R-95a3f9585a72273527da2e4f78027697",
+        "quote": "Liquid flows through a metal cold plate and carries heat away from the processor."
+      },
+      {
+        "version": "13a2de9947a8cbcfdccde7a0b8f6288309b5655e63381d8454c9b4e91b350d3b",
+        "source": "kg:content:1@13a2de9947a8cbcfdccde7a0b8f6288309b5655e63381d8454c9b4e91b350d3b",
+        "offset": 1,
+        "routes": {
+          "vector": 1
+        },
+        "mixed_routes": {
+          "lexical": 1,
+          "vector": 1
+        },
+        "citation": "R-50e0bd4d297d0fd9e399b527f84b9798",
+        "quote": "An immersion bath now removes heat directly from the processor in the server."
+      }
+    ],
+    "archived_old_version": true,
+    "research_jobs": 0,
+    "database": "postgresql",
+    "pgvector": false,
+    "model": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "dimension": 384,
+    "articles_indexed": 1,
+    "backfilled": 0,
+    "passages": 6,
+    "active_passages_before_revocation": 3,
+    "cutoff_and_revocation_checked": true,
+    "restored_media_version_checked": true,
+    "interrupted_publish_recovered": true,
+    "unchanged_reindex_cost": 0,
+    "uncached_cpu_probe_dimensions": null,
+    "cumulative_embedding_usage_in_data_volume": {
+      "calls": 94,
+      "items": 276,
+      "characters": 16663
+    }
+  },
+  "cold_model_files": [
+    {
+      "file": "model_quantized.onnx",
+      "bytes": 118308185,
+      "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+    },
+    {
+      "file": "tokenizer.json",
+      "bytes": 17082730,
+      "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+    }
+  ],
+  "regression": "68 passed in 14.84s",
+  "graph_site_regression": "2 tests passed on 0.3.0 ARM64 before the final version-restore cutoff fix",
+  "note": "Architecture verified locally. PostgreSQL used exact cosine without the optional pgvector extension. Cached ledger totals in reused host volume include earlier attempts. Fresh ARM ledger records two document batches and two query calls, plus one unmetered direct CPU probe in the test. Bulk discovery, field deployment and upload were outside the pilot.",
+  "wheel_sha256": "4eaddd1b30f457b93c543360750d8ce4fb51312d235595d520d5f77d2dad9192",
+  "verification_notes": [
+    "Early Windows attempts hit allocation failures during simultaneous builds. ARM64 then ran from a new embedding cache offline.",
+    "First fixture used Starlette TestClient returning httpx2 exceptions. Final fixture serves the actual Connector over loopback HTTP using uvicorn.",
+    "Windows host WMI version lookup hung on a repeat run. The final Windows test process disabled that optional lookup only.",
+    "No live boss Connector, pgvector-enabled field database, Docker Hub push or research LLM calls were used."
+  ]
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.radar5/
+.env
+.env.*
+!.env.example
+local_site/node_modules/
+local_site/dist/
