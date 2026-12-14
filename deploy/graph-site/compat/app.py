@@ -3,12 +3,13 @@ import json
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
-from threading import Event, Thread
+from threading import Event, Lock, Thread
 
 import httpx
 from fastapi import Depends, FastAPI, Header, HTTPException
 from sqlalchemy import select, update
 from radar5.api.worker_lock import worker_concurrency, work_queue
+from radar5.retrieval.briefing_store import BriefingStore, briefings
 from radar5.retrieval.business_store import jobs
 from radar5.domain.website_contracts import JobInput, SubmitInput, digest
 from .store import Store
@@ -29,6 +30,9 @@ def create_app(store, connector, policies, token, model=None, grader=None, *, st
     if len(token) < 24 or not policies:
         raise ValueError('Shared token and authoritative policy required')
     stop = Event()
+    briefing_store = BriefingStore(store.engine)
+    briefing_lock = Lock()
+    active_briefings = 0
     if runner is None and start_worker:
         import radar5.agent.business_flow as flow
         # Dependency substitutions are confined to this process; upstream research/verification stay unchanged.
@@ -55,6 +59,7 @@ def create_app(store, connector, policies, token, model=None, grader=None, *, st
     async def lifespan(app):
         from radar5.api.worker_lock import ProcessLock
         store.initialize()
+        briefing_store.initialize()
         from radar5.retrieval.vector_index import watch_index
         lock = None
         try:
@@ -64,6 +69,9 @@ def create_app(store, connector, policies, token, model=None, grader=None, *, st
                 lock = ProcessLock(directory / "worker.lock")
                 lock.acquire()
                 with store.engine.begin() as db:
+                    # The process lock rules out another live generator on this deployment.
+                    db.execute(update(briefings).where(briefings.c.state.in_(("queued", "running")))
+                               .values(state="draft", result={"status":"draft", "stop_reason":"WORKER_RESTARTED"}))
                     db.execute(update(jobs).where(jobs.c.state == "running").values(state="interrupted",
                         result={"run_status":"PARTIAL", "stop_reason":"WORKER_RESTARTED", "reason":"WORKER_RESTARTED"},
                         delivery="draft"))
@@ -105,7 +113,7 @@ def create_app(store, connector, policies, token, model=None, grader=None, *, st
 
     @app.get('/health')
     def health():
-        return {'status': 'ok', 'version': '0.5.1', 'api_version': 'v1',
+        return {'status': 'ok', 'version': '0.6.1', 'api_version': 'v1',
             'data_format': 'radar5-postgres-v1', 'write_mode': 'report_only',
             'configured_for_live': bool(model is not None and web_search is not None)}
 
@@ -180,22 +188,42 @@ def create_app(store, connector, policies, token, model=None, grader=None, *, st
         deliver(store, connector, job_id)
         return view(get(job_id))
 
+    def run_briefing(index, keywords, days, force):
+        nonlocal active_briefings
+        if model is None:
+            raise HTTPException(503, '简报模型未配置')
+        from radar5.agent.briefing_agent import generate_briefing
+        with briefing_lock:
+            if store.draining():
+                raise HTTPException(503, '正在维护，暂时无法生成简报')
+            active_briefings += 1
+        try:
+            return generate_briefing(briefing_store, index, model, keywords, days=days, force=force)
+        finally:
+            with briefing_lock:
+                active_briefings -= 1
+
     @app.get('/v1/admin/drain', dependencies=protected)
     def drain_status():
-        return store.activity()
+        with briefing_lock:
+            activity = store.activity()
+            activity['active_briefings'] = active_briefings
+            if active_briefings:
+                activity['safe_to_replace'] = False
+            return activity
 
     @app.post('/v1/admin/drain', dependencies=protected)
     def drain():
         store.set_draining(True)
-        return store.activity()
+        return drain_status()
 
     @app.post('/v1/admin/resume', dependencies=protected)
     def resume():
         store.set_draining(False)
-        return store.activity()
+        return drain_status()
 
     from .review import install_review
-    install_review(app, store, connector)
+    install_review(app, store, connector, briefing_store=briefing_store, run_briefing=run_briefing)
     return app
 
 

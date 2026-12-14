@@ -20,6 +20,15 @@
 
 **资源与兼容**　[研究 Skill](src/radar5/skills/radar-research/SKILL.md) 和 [领域规格](src/radar5/domain/radar_spec.json) 随 wheel 安装。[legacy/](src/radar5/legacy/) 保存 P0/P1 探针和历史回归，日常排障从上表开始。包根的 `index_sync.py` 保留现场命令 `python -m radar5.index_sync backfill`。同级四个导入兼容文件供继承的现场适配器使用，业务实现都在分层目录。
 
+## 专题简报（0.6.1）
+
+1. **入口**　现场 [review.py](deploy/graph-site/compat/review.py) 的 `install_review` 挂载 [简报页](deploy/graph-site/compat/static/briefing.html)。[briefing.js](deploy/graph-site/compat/static/briefing.js) 向 `/review/api/briefings` 提交 POST，同一路径用 GET 查历史，追加 `/{briefing_id}` 查详情。[app.py](deploy/graph-site/compat/app.py) 的 `run_briefing` 同步执行并参与排空。独立 `business_api` 不挂载此页。
+2. **编排**　[briefing_agent.py](src/radar5/agent/briefing_agent.py) 的 `generate_briefing` 先查缓存，再扩词、检索、生成和核验。扩词失败用原词，预检可纠偏一次，共用 6 次调用上限。
+3. **契约与核验**　[briefing_types.py](src/radar5/domain/briefing_types.py) 定义 `TopicBriefing`。`parse_briefing` 拦截 DSML，`briefing_issues` 检查主题和引文，`verify_briefing` 终检本次召回的 `R-` 段落与原文。
+4. **检索与存储**　[index_search.py](src/radar5/retrieval/index_search.py) 的 `search_topics` 使用 `domain/briefing_types.py` 的 `briefing_date` 筛选时间并在终检时复核同一日期依据。[briefing_store.py](src/radar5/retrieval/briefing_store.py) 的 `BriefingStore` 管理 `radar5_briefings`，仅展示已完成记录。简报不写入单篇任务、长期事实或主站。
+
+**简报排障**　404 先核对现场入口及 `/review/static/briefing.js`。409 表示同条件正在生成，503 查索引、模型和排空状态。502 按关键词与提交时间查 `radar5_briefings.result.stop_reason`。正常返回 `no_hits` 时先核对日期和索引，优先查 `published_at`、`raw_publish_date`，两者缺失才按 `raw_fetch_date`（UTC 抓取时间）筛选。`no_hits` 不复用，旧记录可以回看。
+
 ## 遇到一篇失败任务，从哪里查
 
 1. **主站弹窗**　记下任务 ID 和 `stop_reason`。现场接口 `GET /v1/jobs/{job_id}/result` 的 `result.stop_reason` 给出停止原因，`delivery.status` 单独表示交付状态。

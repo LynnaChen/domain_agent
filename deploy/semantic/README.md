@@ -1,16 +1,31 @@
-# Radar 文章自动索引与原文搜索（阶段 1B）
+# Radar 专题简报、文章自动索引与原文搜索
 
-交付镜像为 `lynnachen/radar-connector:1.1.0-arm64` 和 `lynnachen/radar-agent:0.5.0-arm64`。升级前记录现有服务名、镜像标签与挂载卷；沿用原来的数据库、网络、模型缓存和研究凭据。以下 `connector`、`agent` 代表实际 Compose 服务名，可用 `docker compose config --services` 查看。
+目标镜像为 `lynnachen/radar-agent:0.6.1-arm64`，沿用 `lynnachen/radar-connector:1.1.0-arm64`。以下 `connector`、`agent` 代表实际 Compose 服务名，可用 `docker compose config --services` 查看。构建、发布、现场切换分别需要确认。
 
-## 从 Agent 0.4.1 升级到 0.5.0
+## 从 Agent 0.6.0 升级到 0.6.1
 
-本次交付只更新 Agent。待确认并发布镜像后，沿用现有 Connector、策略、模型缓存、数据库与索引卷。只把 Compose 的 Agent 标签改为 `lynnachen/radar-agent:0.5.0-arm64`。升级前沿用现场排空入口，等待 `safe_to_replace=true`；执行 `docker compose pull agent`、`docker compose up -d --no-deps agent` 后核对 `/health` 版本，再沿用现场恢复接单入口。回滚时同样排空并恢复旧 Agent 标签与原配置。
+只更新 Agent。保留现有主站、Connector、网络、凭据、政策、数据库、索引卷和 E5 缓存。无需回填历史文章。下方双服务安装步骤仅供首次部署使用。
+
+1. 镜像发布且获准升级后，记录旧标签、配置和卷，备份 Agent 库。确认 `RADAR_INDEX_MODE=all`，Agent 数据库用户有权首次创建 `radar5_briefings` 表和索引。只将 Compose 的 Agent 镜像改为 `lynnachen/radar-agent:0.6.1-arm64`，执行 `docker compose pull agent`。
+2. 通过现场已授权的管理入口调用 `POST /v1/admin/drain`，轮询 `GET /v1/admin/drain`，等到 `safe_to_replace=true` 再执行 `docker compose up -d --no-deps agent`。从 0.6.0 起排空状态也计入正在生成的简报。
+3. 确认 `GET /health` 返回 `version=0.6.1`。打开 Agent 的 `/review`，从“专题简报”进入 `/briefing`，确认脚本、历史列表和文章索引状态正常。以上检查无需生成简报。通过后调用 `POST /v1/admin/resume` 恢复接单。
+4. 如需回滚，先排空，恢复旧 Agent 标签和配置，重新创建该服务。复核健康状态后恢复接单，保留新增简报表与原有卷。
+
+## 使用专题简报
+
+在原图谱站点打开 `/briefing`。页面免密码，能访问该页面的人可以查看历史并发起模型调用。请将站点限制在可信网络内。反向代理需保留同源访问，转发 `/briefing`、`/review/static/` 及 `/review/api/`。
+
+- 输入 1～5 个关键词，任一主题命中即可入选。默认近 7 天，可选近 24 小时、近 30 天或全部。优先按带时区的发布日期精确筛选。若只有来源原始发布日期，保留原值。无时区时按 UTC−12 至 UTC+14 的可能时间范围与查询窗口是否相交筛选，只有日期时按当地整天估算。近 24 小时也可能包含跨日的边界文章。点击引文编号可回查对应段落和来源。
+- 只有两种发布日期都缺失时，才用 `raw_fetch_date`（UTC 抓取时间）检索。抓取时间无法证明文章或事件发生在近期。日期均缺失或原始发布日期格式非法时，只有“全部”可命中。单篇研判仍使用原有严格时间条件。
+- 打开页面、回看历史不调用模型。仅当同组关键词和时间窗最近完成的结果为 `verified` 且未满一小时才复用。`no_hits` 保留在历史中，再次生成自动重查。刚同步新文章时可勾选“强制重新生成”。生成请求最多调用模型 6 次，空窗也可能已调用扩词模型。
+- 简报独立保存在 Agent 库，核验失败仅留草稿，主站标签和单篇报告保持原样。故障定位见 [代码地图](../../CODE-MAP.md#专题简报061)。
+
+## 单篇研判配置
 
 - `RADAR_WORKER_CONCURRENCY` 默认为 2，在单进程内允许 1 至 4 篇同时运行；设为 1 即串行。并发共享服务商吞吐额度，每篇预算仍独立计量。
 - `RADAR_GRADER_MODEL` 可填写同一模型服务下的独立评审模型名，留空沿用 `RADAR_LLM_MODEL`。评审保留原来的调用预算和两轮上限，证据包充足时支持一次判定。
-- 本次升级复用已有索引，无需执行历史回填。下文的双服务安装和回填命令用于首次部署。
 
-## Mac 部署
+## Mac 首次部署
 
 1. 在维护者发布两份镜像后，更新现场 Compose 对应的两个 `image`。保留 Connector 的正式源码启动命令，移除旧 `apply_patch.py` 构建/启动步骤，以及可能遮盖新源码的旧应用目录挂载。老板网站不需要升级。
 2. Connector 设置 `CONNECTOR_WRITE_MODE=report_only`。原有 `CONNECTOR_DATABASE_URL` 连接网站库，`CONNECTOR_TOKEN` 用于授权。网站 ORM 以 UTC 写入无时区的变更时间，因此默认 `CONNECTOR_CHANGE_TIMEZONE=UTC`；`KG_SOURCE_TIMEZONE` 管的是文章发布日期，沿用现场值。
@@ -46,7 +61,9 @@ docker compose exec agent python -m radar5.index_sync backfill
 
 ```sh
 docker buildx build --platform linux/arm64 --load --provenance=false -t lynnachen/radar-connector:1.1.0-arm64 connector
-docker buildx build --platform linux/arm64 --load --provenance=false -f demo_5/deploy/semantic/Dockerfile -t lynnachen/radar-agent:0.5.0-arm64 demo_5
+docker buildx build --platform linux/arm64 --load --provenance=false -f demo_5/deploy/semantic/Dockerfile -t lynnachen/radar-agent:0.6.1-arm64 demo_5
 ```
 
-在 Windows 本机，从 `demo_5` 运行 `scripts/verify_corpus_images.ps1 -ModelDirectory <已缓存的models目录>`。脚本使用独立的 Docker 内部网络、两份业务镜像、一次性 PostgreSQL 双库和只读权重挂载；退出时清理本次数据库容器和网络。加 `-WithoutPgvector` 可对照普通 PostgreSQL。检索测试和现场样本均可与 [原单篇试点记录](../../evidence/semantic-pilot.json) 对照。
+构建后先核对 ARM64 架构、版本标签、现场 `compat.app` 和 `/health`。检查 `/opt/radar/compat/static/` 下的 `briefing.html`、`briefing.js`，确认三个简报模块可导入、`python -I -m radar5.index_sync --help` 退出 0。构建清单检查不能代替容器内自检。
+
+注意，旧的 [向量复验脚本](../../scripts/verify_corpus_images.ps1) 固定使用 `0.5.1-arm64`，其结果不能作为 0.6.1 镜像的验证记录。

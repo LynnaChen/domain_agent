@@ -3,12 +3,15 @@ import json
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from itertools import batched
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 
 import httpx
 from sqlalchemy import text
 from radar5.retrieval.embeddings import LocalE5
+from radar5.domain.briefing_types import briefing_date
 from radar5.domain.research_session import source_spans
+from radar5.domain.source import canonical_url
+from radar5.domain.website_contracts import digest
 from radar5.retrieval.vector_index import cosine, terms
 
 
@@ -25,6 +28,11 @@ def ranked_rows(engine, sql, params, batch):
 
 
 def search(index, session, query, limit=6):
+    return _search(index, session, query, limit)
+
+
+def _search(index, session, query, limit, *, topic_terms=None, documents=None,
+            since=None, until=None, per_article=None):
     query = query.strip()
     if not query or len(query) > 500 or not 1 <= limit <= 20:
         raise ValueError("Invalid search query or limit")
@@ -39,6 +47,8 @@ def search(index, session, query, limit=6):
         where += " AND h.article_id<>:current"
         args["current"] = session.article["content_id"]
     select_cols = "SELECT p.id,h.article_id,v.version,v.updated_version_at,p.offset AS pos"
+    if topic_terms:
+        select_cols += ",p.terms"
     with index.engine.connect() as db:
         if not db.scalar(text("SELECT 1" + join + where + " LIMIT 1"), args):
             return []
@@ -50,7 +60,8 @@ def search(index, session, query, limit=6):
         else:
             needle = index.embedder.embed_query(query, source_ids=[str(index.article_id or "corpus")])
         if index.pgvector:
-            semantic = ranked_rows(index.engine, select_cols + join + where + " AND p.vec IS NOT NULL "
+            similarity = ",1 - (p.vec <=> CAST(:needle AS vector)) AS similarity" if topic_terms else ""
+            semantic = ranked_rows(index.engine, select_cols + similarity + join + where + " AND p.vec IS NOT NULL "
                                    "ORDER BY p.vec <=> CAST(:needle AS vector), p.id",
                                    {**args,"needle":json.dumps(needle)}, max(32, 4*limit))
         else:
@@ -72,7 +83,8 @@ def search(index, session, query, limit=6):
                 expr = " OR ".join('"'+term+'"' for term in keywords)
             lexical = ranked_rows(index.engine, sql, {**args,"q":expr}, max(32, 4*limit))
 
-    documents = {}
+    if documents is None:
+        documents = {}
     hits = {}
     ranks = defaultdict(dict)
 
@@ -90,11 +102,19 @@ def search(index, session, query, limit=6):
                     or (source_update and datetime.fromisoformat(source_update) > session.cutoff)
                     or (article.observed_at and article.observed_at > session.cutoff)):
                 article = None
-        return (article, source_spans(article.text)) if article else (None, [])
+        date_basis = None
+        if article and topic_terms:
+            date_basis = briefing_date(article, since=since, until=until)
+            if date_basis is None:
+                article = None
+        return article, source_spans(article.text) if article else [], date_basis
 
     with ThreadPoolExecutor(max_workers=4, thread_name_prefix="radar-source-check") as pool:
         for route, rows in (("lexical", lexical), ("vector", semantic)):
             rank = 0
+            article_counts = defaultdict(int)
+            if topic_terms:
+                rows = (row for row in rows if _relevant(row, topic_terms, needle))
             for batch in batched(rows, 4):
                 for row in batch:
                     cid = row["article_id"]
@@ -102,13 +122,17 @@ def search(index, session, query, limit=6):
                         documents[cid] = pool.submit(resolve, cid)
                 for row in batch:
                     cid = row["article_id"]
-                    article, spans = documents[cid].result()
+                    article, spans, date_basis = documents[cid].result()
                     if not article or article.content_id != cid or article.version != row["version"]:
+                        continue
+                    if topic_terms and (article_counts[cid] >= per_article or not 0 <= row["pos"] < len(spans)):
                         continue
                     updated = row["updated_version_at"]
                     if session is not None and updated and datetime.fromisoformat(updated) > session.cutoff:
                         continue
                     rank += 1
+                    if topic_terms:
+                        article_counts[cid] += 1
                     pid = row["id"]
                     ranks[pid][route] = rank
                     if pid not in hits:
@@ -117,6 +141,9 @@ def search(index, session, query, limit=6):
                         hits[pid] = dict(source=source, content_id=cid, title=article.title, url=article.url,
                                          version=article.version, offset=row["pos"], snippet=spans[row["pos"]],
                                          body_kind=article.body_kind)
+                        if topic_terms:
+                            hits[pid].update(published_at=article.published_at.isoformat() if article.published_at else None,
+                                             date_basis=date_basis, text_hash=digest(article.text))
                     if rank >= limit:
                         break
                 if rank >= limit:
@@ -124,3 +151,70 @@ def search(index, session, query, limit=6):
     for pid, hit in hits.items():
         hit.update(routes=ranks[pid], score=sum(1/(60+n) for n in ranks[pid].values()))
     return [hits[k] for k in sorted(hits, key=lambda k:(-hits[k]["score"], k))[:limit]]
+
+
+# Nearest neighbours always exist, even for an unrelated query. A semantic-only
+# candidate must clear an absolute cosine floor, not just have a high RRF rank.
+MIN_TOPIC_COSINE = 0.90
+
+
+def _relevant(row, alternatives, needle):
+    tokens = set(row["terms"].split())
+    if any(group <= tokens for group in alternatives):
+        return True
+    if "similarity" in row:
+        return row["similarity"] >= MIN_TOPIC_COSINE
+    if "embedding" in row:
+        vector = row["embedding"]
+        return cosine(needle, json.loads(vector) if isinstance(vector, str) else vector) >= MIN_TOPIC_COSINE
+    return False
+
+
+def search_topics(index, topic_queries, *, days=None, max_articles=12, per_article=2, as_of=None):
+    """Search one query per original topic, sharing live source checks across translations."""
+    until = as_of or datetime.now(UTC)
+    if days not in (None, 1, 7, 30) or max_articles < 1 or per_article < 1:
+        raise ValueError("Invalid briefing search bounds")
+    since = until - timedelta(days=days) if days else None
+    documents, merged = {}, {}
+    article_topics = defaultdict(set)
+    for topic, aliases in topic_queries.items():
+        variants = list(dict.fromkeys([topic, *aliases]))
+        groups = [tokens for value in variants if (tokens := set(terms(value)))]
+        if not groups:
+            continue
+        hits = _search(index, None, " ".join(variants), 20, topic_terms=groups, documents=documents,
+                       since=since, until=until, per_article=per_article)
+        for hit in hits:
+            url = canonical_url(hit["url"])
+            key = (url, hit["text_hash"], hit["offset"])
+            article_topics[url].add(topic)
+            if key not in merged:
+                merged[key] = dict(hit, topics=[topic])
+            else:
+                saved = merged[key]
+                if topic not in saved["topics"]:
+                    saved["topics"].append(topic)
+                saved["score"] = max(saved["score"], hit["score"])
+
+    def priority(key):
+        hit = merged[key]
+        return (-len(article_topics[key[0]]), -len(hit["topics"]), -hit["score"], key)
+
+    # Reserve room for less frequent topics before filling out the ranked list.
+    ranked = sorted(merged, key=priority)
+    covered = set()
+    representatives = []
+    for key in ranked:
+        topics = merged[key]["topics"]
+        if not covered.issuperset(topics):
+            representatives.append(key)
+            covered.update(topics)
+    by_url = defaultdict(list)
+    for key in dict.fromkeys(representatives + ranked):
+        url = key[0]
+        if url not in by_url and len(by_url) >= max_articles:
+            continue
+        if len(by_url[url]) < per_article:
+            by_url[url].append(merged[key])
+    return [rows[n] for n in range(per_article) for rows in by_url.values() if n < len(rows)]

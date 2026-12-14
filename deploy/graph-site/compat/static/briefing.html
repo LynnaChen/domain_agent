@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>专题简报 · Technology Radar</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172f30;
+      --green: #086650;
+      --muted: #58706e;
+      --line: #d7e2df;
+      --tint: #e6f4ee;
+      font: 15px/1.65 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background: #f5f8f7;
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p, ul, blockquote, fieldset { margin: 0 }
+    button, input { font: inherit; color: inherit; min-width: 0 }
+    button, fieldset { border: 0; background: none; padding: 0 }
+    a { color: var(--green); text-underline-offset: 4px }
+    button, label { cursor: pointer }
+    button:disabled, fieldset:disabled label { cursor: wait; opacity: .65 }
+    :focus-visible { outline: 3px solid #399c8b; outline-offset: 3px }
+    [hidden] { display: none !important }
+    .wrap { width: min(1160px, 92%); margin: auto }
+    header { background: white; border-bottom: 1px solid var(--line) }
+    header .wrap, .row, .brand, .actions, .tag, .source-heading {
+      display: flex; align-items: center; gap: 12px;
+    }
+    header .wrap, .row, .source-heading { justify-content: space-between }
+    header .wrap { min-height: 66px }
+    header a { text-decoration: none; font-size: 14px }
+    header a:hover, .plain:hover { text-decoration: underline }
+    .brand { font-size: 19px; font-weight: 650; letter-spacing: -.5px; gap: 10px }
+    .radar {
+      position: relative; width: 30px; height: 30px; border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 2px, transparent 2px 8px, #94d9bf 8px 9px, transparent 9px),
+                  conic-gradient(from 6deg, #0d725a, #59b597 46deg, #0d725a 47deg);
+    }
+    .radar::after { content: ""; position: absolute; width: 13px; height: 2px; left: 15px; top: 14px;
+      background: white; transform-origin: left center; transform: rotate(-43deg) }
+    main.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 34px; padding: 36px 0 72px }
+    main > *, fieldset { min-width: 0 }
+    h1 { font-size: 30px; line-height: 1.4; letter-spacing: -.6px }
+    h2 { font-size: 19px; line-height: 1.55 }
+    h3 { font-size: 16px }
+    .heading { min-height: 42px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between }
+    .small, .meta, .plain { font-size: 13px; color: var(--muted) }
+    .panel, dialog { background: #fff; border: 1px solid var(--line); border-radius: 14px }
+    form { padding: 22px 24px }
+    .label { font-weight: 600; font-size: 14px }
+    .keywords { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 8px 10px;
+      margin: 8px 0 18px; border: 1px solid #b9cdca; border-radius: 8px; min-height: 52px }
+    .keywords:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px #0e775715 }
+    #tags { display: contents }
+    .tag { background: var(--tint); padding: 3px 6px 3px 10px; border-radius: 6px; gap: 5px;
+      color: #155945; font-size: 14px; max-width: 100%; overflow-wrap: anywhere }
+    .tag button { font-size: 18px; line-height: 1.3; width: 22px; flex-shrink: 0 }
+    #keyword { flex: 1 1 195px; border: 0; outline: 0; padding: 2px; font-size: 14px }
+    #keyword::placeholder { color: #71817e }
+    .actions { flex-wrap: wrap; gap: 10px 16px }
+    .windows { display: flex; background: #f0f4f3; padding: 3px; border-radius: 8px; gap: 2px }
+    .windows label { position: relative; flex: 1 0 auto; text-align: center }
+    .windows input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0 }
+    .windows span { display: block; font-size: 13px; padding: 6px 12px; color: #425956; border-radius: 6px }
+    .windows :checked + span { background: white; color: var(--green); font-weight: 650; box-shadow: 0 1px 4px #163c3629 }
+    .windows :focus-visible + span { outline: 2px solid var(--green) }
+    .force { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted) }
+    .force input { width: 15px; height: 15px; accent-color: var(--green); margin: 0 }
+    .primary { padding: 10px 21px; color: white; font-weight: 600; font-size: 14px;
+      background: var(--green); border-radius: 8px; min-height: 42px }
+    .primary:hover { background: #034f3d }
+    #notice:not(:empty) { margin-top: 15px; color: var(--green); font-size: 14px }
+    #notice.error:not(:empty), .error { color: #a53427 }
+    #report { margin-top: 22px; padding: 28px 30px; overflow-wrap: anywhere }
+    #report h2 { font-size: 23px; margin-bottom: 5px }
+    .meta { display: flex; flex-wrap: wrap; gap: 4px 14px }
+    .summary { border-left: 3px solid #39987c; margin-top: 22px; padding: 14px 18px;
+      background: #f0f8f5; line-height: 1.9; border-radius: 0 6px 6px 0 }
+    #report section { margin-top: 24px }
+    #report h3 { margin-bottom: 8px; font-size: 17px }
+    .signal { display: flex; align-items: baseline; gap: 11px; padding: 13px 0; border-top: 1px solid #e6edeb }
+    .signal p { flex: 1; min-width: 0 }
+    .kind { color: var(--green); background: var(--tint); padding: 1px 7px; border-radius: 4px; font-size: 12px }
+    .inference { color: #805314; background: #f8efdc }
+    .cite { padding: 0 5px; border-radius: 4px; margin-left: 4px; color: #09654f; background: var(--tint);
+      font-size: 12px; font-weight: 600; vertical-align: 2px }
+    .cite:hover { background: #cceadd }
+    .topic, .recommendation { margin: 12px 0; padding-top: 12px; border-top: 1px solid #e6edeb }
+    .topic p, .recommendation p { margin-top: 3px }
+    .gap { font-size: 14px; color: var(--muted) }
+    .source-title { text-align: left; color: var(--green); font-weight: 600 }
+    .source-title:hover { text-decoration: underline }
+    ul { padding-left: 20px }
+    li + li { margin-top: 7px }
+    #history { overflow-y: auto; max-height: 70vh; border-top: 1px solid var(--line) }
+    .history-item { width: 100%; display: block; text-align: left; padding: 15px 12px; border-bottom: 1px solid var(--line);
+      overflow-wrap: anywhere; font-weight: 600; font-size: 14px; line-height: 1.6 }
+    .history-item small { display: block; margin-top: 6px; font-weight: 400; font-size: 12px; color: var(--muted) }
+    .history-item:hover { background: white }
+    .history-item[aria-current] { color: var(--green); background: var(--tint); box-shadow: inset 3px 0 var(--green) }
+    #history p { margin: 14px 0 }
+    dialog { padding: 24px; width: min(560px, 94vw); color: var(--ink); overflow-wrap: anywhere; max-height: 85vh }
+    dialog::backdrop { background: #102b2c66 }
+    #close { font-size: 26px; line-height: 1; padding: 4px; color: var(--muted) }
+    dialog h3 { margin: 15px 0 3px }
+    blockquote { white-space: pre-wrap; background: #f3f7f6; padding: 16px; margin: 16px 0; line-height: 1.8 }
+    @media(max-width: 1020px) {
+      main.wrap { grid-template-columns: minmax(0, 1fr) 225px; gap: 20px }
+      .windows { width: 100% }
+      .force { margin: 0 auto 0 0 }
+    }
+    @media(max-width: 760px) {
+      main.wrap { display: block; padding: 22px 0 46px }
+      header .wrap { min-height: 58px }
+      .brand { font-size: 16px }
+      h1 { font-size: 25px }
+      .heading { margin-bottom: 12px }
+      form, #report { padding: 16px }
+      .windows span { padding: 7px 3px; font-size: 12px }
+      .primary { padding: 10px 15px }
+      #keyword { flex-basis: 145px }
+      #report h2 { font-size: 20px }
+      aside { margin-top: 22px }
+      .summary { padding: 10px 13px }
+      .tag { min-height: 32px }
+      .cite { padding: 3px 7px }
+    }
+  </style>
+  <script defer src="/review/static/briefing.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="brand"><span class="radar" aria-hidden="true"></span>Technology Radar</div>
+    <a href="/review">← 知识图谱</a>
+  </div></header>
+  <main class="wrap">
+    <div>
+      <div class="heading"><h1>专题简报</h1></div>
+      <form class="panel" id="briefing-form">
+        <fieldset id="controls">
+          <div class="row"><label for="keyword" class="label">关注关键词</label><span id="count" class="small">0 / 5</span></div>
+          <div class="keywords">
+            <div id="tags"></div>
+            <input id="keyword" autocomplete="off" placeholder="输入关键词，按回车或逗号分隔" aria-describedby="count">
+          </div>
+          <div class="actions">
+            <div class="windows" role="radiogroup" aria-label="发布时间">
+              <label><input type="radio" name="window" value="1d"><span>近 24 小时</span></label>
+              <label><input type="radio" name="window" value="7d" checked><span>近 7 天</span></label>
+              <label><input type="radio" name="window" value="30d"><span>近 30 天</span></label>
+              <label><input type="radio" name="window" value="all"><span>全部</span></label>
+            </div>
+            <label class="force" title="跳过 1 小时缓存，生成新版本"><input type="checkbox" id="force">强制重新生成</label>
+            <button type="submit" class="primary" id="generate">生成简报</button>
+          </div>
+        </fieldset>
+        <p id="notice" role="status"></p>
+      </form>
+      <article id="report" class="panel" tabindex="-1" hidden></article>
+    </div>
+    <aside aria-labelledby="history-title">
+      <div class="heading"><h2 id="history-title">历史简报</h2><button id="refresh" class="plain">刷新</button></div>
+      <div id="history" aria-live="polite"></div>
+    </aside>
+  </main>
+  <dialog id="evidence" aria-labelledby="evidence-title">
+    <div class="source-heading"><h2 id="evidence-title">原文依据</h2><button id="close" aria-label="关闭">×</button></div>
+    <div id="source"></div>
+  </dialog>
+</body>
+</html>

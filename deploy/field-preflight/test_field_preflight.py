@@ -69,7 +69,7 @@ class FieldPreflightTest(field.unittest.TestCase):
             app = create_app(self.store, self.connector, {"p":self.policy}, field.TOKEN, runner=runner,
                              lock_dir=self.tmp.name)
             with field.TestClient(app) as client:
-                self.assertEqual(client.get("/health").json()["version"], "0.5.1")
+                self.assertEqual(client.get("/health").json()["version"], "0.6.1")
                 deadline = time.monotonic() + 10
                 while time.monotonic() < deadline:
                     if all(self.store.one(jobs.c.id, j)["state"] == "failed" for j in field_jobs):
@@ -79,6 +79,23 @@ class FieldPreflightTest(field.unittest.TestCase):
                 for cid, job_id in enumerate(field_jobs, 1):
                     self.assertEqual(self.store.one(jobs.c.id, job_id)["result"]["stop_reason"], "fixture")
                     self.assertFalse(self.store.reserve_calls(cid, 1))
+
+    def test_interrupted_briefing_releases_signature_on_restart(self):
+        from compat.app import create_app
+        from radar5.retrieval.briefing_store import BriefingStore, briefings
+        store = BriefingStore(self.store.engine)
+        store.initialize()
+        row, created = store.submit(["CPO"])
+        self.assertTrue(created)
+        with patch.dict("os.environ", {"RADAR_INDEX_MODE":"off"}):
+            app = create_app(self.store, self.connector, {"p":self.policy}, field.TOKEN,
+                             runner=lambda job_id: None, lock_dir=self.tmp.name)
+            with field.TestClient(app):
+                with self.store.engine.connect() as db:
+                    recovered = db.execute(select(briefings).where(briefings.c.id == row["id"])).mappings().one()
+                self.assertEqual(recovered["state"], "draft")
+                self.assertEqual(recovered["result"]["stop_reason"], "WORKER_RESTARTED")
+                self.assertTrue(store.submit(["CPO"])[1])
 
     def test_field_grader_model_is_independently_configurable(self):
         import json

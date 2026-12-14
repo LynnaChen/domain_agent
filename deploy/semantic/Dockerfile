@@ -7,4 +7,4 @@ COPY --chown=radar:radar deploy/field-preflight/compat/connector.py /opt/radar/c
 COPY --chown=radar:radar deploy/graph-site/compat/app.py deploy/graph-site/compat/review.py deploy/graph-site/compat/store.py /opt/radar/compat/
 COPY --chown=radar:radar deploy/graph-site/compat/static/ /opt/radar/compat/static/
 USER radar
-LABEL org.opencontainers.image.version="0.5.1-arm64"
+LABEL org.opencontainers.image.version="0.6.1-arm64"
